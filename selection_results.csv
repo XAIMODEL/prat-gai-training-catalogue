@@ -1,0 +1,11 @@
+scenario_id,purpose,starting_level,baseline_V,selected_plan,required_level,total_cost_USD,residual_risk_USD,baseline_risk_USD,local_threshold_USD,budget_USD,admissible_plans_checked
+S01,Moderate control effect; Level 3 plus control,1,0.6,SIM-ENDPOINT | TR-12+TR-23,3,60.17,78,300,90,130,8
+S02,Stronger control effect; Level 2 plus control,1,0.6,SIM-ENDPOINT | TR-12,2,44.54,78,300,90,130,8
+S03,Technical control alone at the risk threshold,1,0.6,SIM-ENDPOINT,Not applicable,25,90,300,90,130,8
+S04,No feasible plan within the reduced budget,1,0.6,No feasible plan,Not applicable,Not applicable,Not applicable,300,90,59,8
+S05,Technical option unavailable; training-only Level 5,1,0.6,SIM-15,5,62.52,15,300,90,130,4
+S06,Eligibility for the Level 2 to Level 3 transition,2,0.4,TR-23,3,15.63,120,200,125,25,2
+S07,Eligibility for the Level 3 to Level 4 transition,3,0.2,TR-34,4,23.45,40,100,45,45,2
+S08,Eligibility for the Level 4 to Level 5 transition,4,0.06,TR-45,5,27.35,15,30,20,60,2
+S09,Level 5 and acceptable baseline risk; monitor,5,0.02,No additional measures,Not applicable,0,10,10,20,60,1
+S10,Mixed plan exactly at the budget cap,1,0.6,SIM-ENDPOINT | TR-12+TR-23,3,60.17,78,300,90,60.17,8

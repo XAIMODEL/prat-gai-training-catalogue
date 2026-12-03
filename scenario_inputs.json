@@ -1,0 +1,218 @@
+{
+  "version": "1.3",
+  "data_status": "Benchmark-informed costs and hypothetical training effects for computational verification",
+  "fps2025_commit": "4ce9d72e2048c20fb374828f90c35c74d8b259db",
+  "fps2025_catalogue_url": "https://github.com/gitprojectshare2025/FPS2025/blob/4ce9d72e2048c20fb374828f90c35c74d8b259db/ThreatMeasuresCatalogue/Attack_Measures_catalogue.xlsx",
+  "target_action": {
+    "id": "open",
+    "description": "Open a suspicious attachment before verification",
+    "chapter_5_graph_node": "n07",
+    "chapter_5_graph_technique": "T1204.002",
+    "fps2025_catalogue_technique": "T1204",
+    "base_measure_id": "M1017"
+  },
+  "safe_score_upper_bounds": [
+    0.5,
+    0.7,
+    0.9,
+    0.95,
+    1.0
+  ],
+  "common": {
+    "parameter_set_id": "P02",
+    "currency": "USD",
+    "assessment_basis": "One modelled opportunity for one assigned fictional employee",
+    "asset": "simulated_records",
+    "security_property": "C",
+    "asset_impact": 1000,
+    "technical_step_success_if_enabled": 0.5,
+    "technical_control_id": "SIM-ENDPOINT",
+    "technical_control_cost": 25
+  },
+  "package_metadata": {
+    "TR-12": {
+      "design": "Demonstration and guided practice with feedback.",
+      "reference_safe_fraction_before": 0.4,
+      "assumed_safe_fraction_after": 0.61,
+      "training_minutes": 15,
+      "checkpoint_minutes": 0,
+      "final_test_minutes": 10
+    },
+    "TR-23": {
+      "design": "Practice across varied work situations with feedback.",
+      "reference_safe_fraction_before": 0.6,
+      "assumed_safe_fraction_after": 0.76,
+      "training_minutes": 10,
+      "checkpoint_minutes": 0,
+      "final_test_minutes": 10
+    },
+    "TR-34": {
+      "design": "Independent practice on ambiguous cases and error review.",
+      "reference_safe_fraction_before": 0.8,
+      "assumed_safe_fraction_after": 0.92,
+      "training_minutes": 20,
+      "checkpoint_minutes": 0,
+      "final_test_minutes": 10
+    },
+    "TR-45": {
+      "design": "Repeated independent practice across work contexts.",
+      "reference_safe_fraction_before": 0.94,
+      "assumed_safe_fraction_after": 0.97,
+      "training_minutes": 25,
+      "checkpoint_minutes": 0,
+      "final_test_minutes": 10
+    },
+    "TR-12+TR-23": {
+      "design": "Deliver TR-12 and use its Test as the intermediate assessment. Deliver TR-23 if the accepted assessment establishes Level 2. If it establishes Level 3 or above, reassess from that record. If it falls below Level 2, return for review. Reserve the full route cost at selection, including the final Test after TR-23.",
+      "reference_safe_fraction_before": 0.4,
+      "assumed_safe_fraction_after": 0.76,
+      "training_minutes": 25,
+      "checkpoint_minutes": 10,
+      "final_test_minutes": 10
+    },
+    "SIM-15": {
+      "design": "Scenario-only higher-cost comparator for a complete Level 1 to Level 5 package with a final Test.",
+      "reference_safe_fraction_before": 0.4,
+      "assumed_safe_fraction_after": 0.97,
+      "training_minutes": 70,
+      "checkpoint_minutes": 0,
+      "final_test_minutes": 10
+    }
+  },
+  "cases": [
+    {
+      "id": "S01",
+      "purpose": "Moderate control effect; Level 3 plus control",
+      "safe": 8,
+      "opportunities": 20,
+      "local_threshold": 90,
+      "budget": 130,
+      "technical_effect": 0.35,
+      "expected_selection": [
+        "SIM-ENDPOINT",
+        "TR-12+TR-23"
+      ]
+    },
+    {
+      "id": "S02",
+      "purpose": "Stronger control effect; Level 2 plus control",
+      "safe": 8,
+      "opportunities": 20,
+      "local_threshold": 90,
+      "budget": 130,
+      "technical_effect": 0.6,
+      "expected_selection": [
+        "SIM-ENDPOINT",
+        "TR-12"
+      ]
+    },
+    {
+      "id": "S03",
+      "purpose": "Technical control alone at the risk threshold",
+      "safe": 8,
+      "opportunities": 20,
+      "local_threshold": 90,
+      "budget": 130,
+      "technical_effect": 0.7,
+      "expected_selection": [
+        "SIM-ENDPOINT"
+      ]
+    },
+    {
+      "id": "S04",
+      "purpose": "No feasible plan within the reduced budget",
+      "safe": 8,
+      "opportunities": 20,
+      "local_threshold": 90,
+      "budget": 59,
+      "technical_effect": 0.35,
+      "expected_selection": null
+    },
+    {
+      "id": "S05",
+      "purpose": "Technical option unavailable; training-only Level 5",
+      "safe": 8,
+      "opportunities": 20,
+      "local_threshold": 90,
+      "budget": 130,
+      "technical_effect": null,
+      "expected_selection": [
+        "SIM-15"
+      ]
+    },
+    {
+      "id": "S06",
+      "purpose": "Eligibility for the Level 2 to Level 3 transition",
+      "safe": 12,
+      "opportunities": 20,
+      "local_threshold": 125,
+      "budget": 25,
+      "technical_effect": null,
+      "expected_selection": [
+        "TR-23"
+      ]
+    },
+    {
+      "id": "S07",
+      "purpose": "Eligibility for the Level 3 to Level 4 transition",
+      "safe": 16,
+      "opportunities": 20,
+      "local_threshold": 45,
+      "budget": 45,
+      "technical_effect": null,
+      "expected_selection": [
+        "TR-34"
+      ]
+    },
+    {
+      "id": "S08",
+      "purpose": "Eligibility for the Level 4 to Level 5 transition",
+      "safe": 47,
+      "opportunities": 50,
+      "local_threshold": 20,
+      "budget": 60,
+      "technical_effect": null,
+      "expected_selection": [
+        "TR-45"
+      ]
+    },
+    {
+      "id": "S09",
+      "purpose": "Level 5 and acceptable baseline risk; monitor",
+      "safe": 49,
+      "opportunities": 50,
+      "local_threshold": 20,
+      "budget": 60,
+      "technical_effect": null,
+      "expected_selection": []
+    },
+    {
+      "id": "S10",
+      "purpose": "Mixed plan exactly at the budget cap",
+      "safe": 8,
+      "opportunities": 20,
+      "local_threshold": 90,
+      "budget": 60.17,
+      "technical_effect": 0.35,
+      "expected_selection": [
+        "SIM-ENDPOINT",
+        "TR-12+TR-23"
+      ]
+    }
+  ],
+  "labor_cost_basis": {
+    "source_id": "BLS_ECEC_2026Q2",
+    "source_url": "https://www.bls.gov/news.release/archives/ecec_09092026.htm",
+    "hourly_rate_USD": "46.89",
+    "population": "U.S. private industry workers",
+    "reference_period": "June 2026",
+    "rate_definition": "Employer compensation per hour worked, wages and benefits included",
+    "delivery_format": "Self-paced online training with interactive exercises and feedback",
+    "training_duration_reference_url": "https://doi.org/10.1108/ICS-02-2025-0059",
+    "duration_basis": "Package timings and test intervals are scenario assumptions. The published study supports the order of magnitude of short online training, without timing the PRAT-GAI packages or checkpoints.",
+    "incremental_platform_fees_USD": 0,
+    "incremental_human_review_cost_USD": 0,
+    "scope_assumption": "Existing platform and reusable reviewed materials. Only the assigned employee time is incremental in this cost scenario. Any additional platform, setup or reviewer costs require a different parameter set.",
+    "rounding": "Round the cost of the complete package once to cents, half up."
+  }
+}

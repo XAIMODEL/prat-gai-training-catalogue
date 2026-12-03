@@ -1,0 +1,7 @@
+parameter_set_id,option_id,base_measure_id,target_action_id,starting_level,target_level,planned_cost,currency,costing_unit,cost_basis,expected_relative_V_reduction,effect_basis,evidence_status,cost_status
+P02,TR-12,M1017,open,1,2,19.54,USD,per_assigned_employee,BLS_ECEC_2026Q2 x assumed P02.TR-12 minutes,0.35,P02.TR-12 effect assumption,scenario_assumption,benchmark_informed_scenario_estimate
+P02,TR-23,M1017,open,2,3,15.63,USD,per_assigned_employee,BLS_ECEC_2026Q2 x assumed P02.TR-23 minutes,0.40,P02.TR-23 effect assumption,scenario_assumption,benchmark_informed_scenario_estimate
+P02,TR-34,M1017,open,3,4,23.45,USD,per_assigned_employee,BLS_ECEC_2026Q2 x assumed P02.TR-34 minutes,0.60,P02.TR-34 effect assumption,scenario_assumption,benchmark_informed_scenario_estimate
+P02,TR-45,M1017,open,4,5,27.35,USD,per_assigned_employee,BLS_ECEC_2026Q2 x assumed P02.TR-45 minutes,0.50,P02.TR-45 effect assumption,scenario_assumption,benchmark_informed_scenario_estimate
+P02,TR-12+TR-23,M1017,open,1,3,35.17,USD,per_assigned_employee,BLS_ECEC_2026Q2 x assumed P02.TR-12+TR-23 minutes,0.60,P02.TR-12+TR-23 net policy effect assumption,scenario_assumption,benchmark_informed_scenario_estimate
+P02,SIM-15,M1017,open,1,5,62.52,USD,per_assigned_employee,BLS_ECEC_2026Q2 x assumed P02.SIM-15 minutes,0.95,P02.SIM-15 effect assumption,scenario_assumption,benchmark_informed_scenario_estimate

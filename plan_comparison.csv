@@ -1,0 +1,52 @@
+scenario_id,plan,cost_USD,risk_USD,local_threshold_USD,budget_USD,meets_risk_limit,within_budget,feasible,selected
+S01,No additional measures,0,300,90,130,False,True,False,False
+S01,TR-12,19.54,195,90,130,False,True,False,False
+S01,SIM-ENDPOINT,25,195,90,130,False,True,False,False
+S01,TR-12+TR-23,35.17,120,90,130,False,True,False,False
+S01,SIM-ENDPOINT | TR-12,44.54,126.75,90,130,False,True,False,False
+S01,SIM-ENDPOINT | TR-12+TR-23,60.17,78,90,130,True,True,True,True
+S01,SIM-15,62.52,15,90,130,True,True,True,False
+S01,SIM-15 | SIM-ENDPOINT,87.52,9.75,90,130,True,True,True,False
+S02,No additional measures,0,300,90,130,False,True,False,False
+S02,TR-12,19.54,195,90,130,False,True,False,False
+S02,SIM-ENDPOINT,25,120,90,130,False,True,False,False
+S02,TR-12+TR-23,35.17,120,90,130,False,True,False,False
+S02,SIM-ENDPOINT | TR-12,44.54,78,90,130,True,True,True,True
+S02,SIM-ENDPOINT | TR-12+TR-23,60.17,48,90,130,True,True,True,False
+S02,SIM-15,62.52,15,90,130,True,True,True,False
+S02,SIM-15 | SIM-ENDPOINT,87.52,6,90,130,True,True,True,False
+S03,No additional measures,0,300,90,130,False,True,False,False
+S03,TR-12,19.54,195,90,130,False,True,False,False
+S03,SIM-ENDPOINT,25,90,90,130,True,True,True,True
+S03,TR-12+TR-23,35.17,120,90,130,False,True,False,False
+S03,SIM-ENDPOINT | TR-12,44.54,58.5,90,130,True,True,True,False
+S03,SIM-ENDPOINT | TR-12+TR-23,60.17,36,90,130,True,True,True,False
+S03,SIM-15,62.52,15,90,130,True,True,True,False
+S03,SIM-15 | SIM-ENDPOINT,87.52,4.5,90,130,True,True,True,False
+S04,No additional measures,0,300,90,59,False,True,False,False
+S04,TR-12,19.54,195,90,59,False,True,False,False
+S04,SIM-ENDPOINT,25,195,90,59,False,True,False,False
+S04,TR-12+TR-23,35.17,120,90,59,False,True,False,False
+S04,SIM-ENDPOINT | TR-12,44.54,126.75,90,59,False,True,False,False
+S04,SIM-ENDPOINT | TR-12+TR-23,60.17,78,90,59,True,False,False,False
+S04,SIM-15,62.52,15,90,59,True,False,False,False
+S04,SIM-15 | SIM-ENDPOINT,87.52,9.75,90,59,True,False,False,False
+S05,No additional measures,0,300,90,130,False,True,False,False
+S05,TR-12,19.54,195,90,130,False,True,False,False
+S05,TR-12+TR-23,35.17,120,90,130,False,True,False,False
+S05,SIM-15,62.52,15,90,130,True,True,True,True
+S06,No additional measures,0,200,125,25,False,True,False,False
+S06,TR-23,15.63,120,125,25,True,True,True,True
+S07,No additional measures,0,100,45,45,False,True,False,False
+S07,TR-34,23.45,40,45,45,True,True,True,True
+S08,No additional measures,0,30,20,60,False,True,False,False
+S08,TR-45,27.35,15,20,60,True,True,True,True
+S09,No additional measures,0,10,20,60,True,True,True,True
+S10,No additional measures,0,300,90,60.17,False,True,False,False
+S10,TR-12,19.54,195,90,60.17,False,True,False,False
+S10,SIM-ENDPOINT,25,195,90,60.17,False,True,False,False
+S10,TR-12+TR-23,35.17,120,90,60.17,False,True,False,False
+S10,SIM-ENDPOINT | TR-12,44.54,126.75,90,60.17,False,True,False,False
+S10,SIM-ENDPOINT | TR-12+TR-23,60.17,78,90,60.17,True,True,True,True
+S10,SIM-15,62.52,15,90,60.17,True,False,False,False
+S10,SIM-15 | SIM-ENDPOINT,87.52,9.75,90,60.17,True,False,False,False
