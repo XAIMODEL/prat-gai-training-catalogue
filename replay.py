@@ -31,31 +31,41 @@ def read_catalogue(config):
         if (
             row["parameter_set_id"] != common["parameter_set_id"]
             or row["target_action_id"] != action["id"]
-            or row["base_measure_id"] != action["base_measure_id"]
+            or row["parent_mitigation_id"] != action["parent_mitigation_id"]
             or row["currency"] != common["currency"]
             or row["costing_unit"] != "per_assigned_employee"
             or row["evidence_status"] != "scenario_assumption"
             or row["cost_status"] != "benchmark_informed_scenario_estimate"
         ):
             raise ValueError(f"Package does not use the declared scope and cost basis: {option_id}")
-        row["starting_level"] = int(row["starting_level"])
+        row["eligible_starting_level"] = int(row["eligible_starting_level"])
         row["target_level"] = int(row["target_level"])
-        row["planned_cost"] = Decimal(row["planned_cost"])
+        row["assignment_cost"] = Decimal(row["assignment_cost"])
         row["expected_relative_V_reduction"] = Decimal(row["expected_relative_V_reduction"])
         metadata = config["package_metadata"][option_id]
         time_fields = ("training_minutes", "checkpoint_minutes", "final_test_minutes")
-        minutes = tuple(metadata[field] for field in time_fields)
+        csv_time_fields = ("planned_training_minutes", "checkpoint_minutes", "final_test_minutes")
+        minutes = tuple(int(row[field]) for field in csv_time_fields)
+        metadata_minutes = tuple(metadata[field] for field in time_fields)
         basis = config["labor_cost_basis"]
         projected_cost = (
             Decimal(basis["hourly_rate_USD"]) * sum(minutes) / 60
             + basis["incremental_platform_fees_USD"]
             + basis["incremental_human_review_cost_USD"]
         ).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
-        if not 1 <= row["starting_level"] < row["target_level"] <= len(config["safe_score_upper_bounds"]):
+        if not 1 <= row["eligible_starting_level"] < row["target_level"] <= len(config["safe_score_upper_bounds"]):
             raise ValueError(f"Invalid training levels: {option_id}")
         if not 0 <= row["expected_relative_V_reduction"] <= 1:
             raise ValueError(f"Invalid relative reduction: {option_id}")
-        if any(value < 0 for value in minutes) or row["planned_cost"] != projected_cost:
+        if (
+            minutes != metadata_minutes
+            or int(row["total_planned_minutes"]) != sum(minutes)
+            or row["delivery_type"] != metadata["delivery_type"]
+            or row["route_id"] != metadata["route_id"]
+            or row["route_components"].split("|") != metadata["route_components"]
+            or any(value < 0 for value in minutes)
+            or row["assignment_cost"] != projected_cost
+        ):
             raise ValueError(f"Cost does not match the benchmark rate and declared durations: {option_id}")
         safe_before = metadata["reference_safe_fraction_before"]
         safe_after = metadata["assumed_safe_fraction_after"]
@@ -63,7 +73,7 @@ def read_catalogue(config):
         if not 0 <= safe_before < 1 or not safe_before <= safe_after <= 1:
             raise ValueError(f"Invalid scenario performance assumptions: {option_id}")
         if (
-            level_for_safe_fraction(safe_before, bands) != row["starting_level"]
+            level_for_safe_fraction(safe_before, bands) != row["eligible_starting_level"]
             or level_for_safe_fraction(safe_after, bands) != row["target_level"]
             or row["expected_relative_V_reduction"] != (safe_after - safe_before) / (1 - safe_before)
         ):
@@ -83,7 +93,7 @@ def eligible_options(case, config, catalogue):
     vulnerability = 1 - safe
     options = {}
     for option_id, record in catalogue.items():
-        if record["starting_level"] == current_level:
+        if record["eligible_starting_level"] == current_level:
             expected_v = vulnerability * (1 - record["expected_relative_V_reduction"])
             if level_for_safe_fraction(1 - expected_v, bands) < record["target_level"]:
                 raise ValueError(f"Scenario forecast for {option_id} falls below its target band in {case['id']}.")
@@ -96,7 +106,7 @@ def solver_input(case, config, vulnerability, eligible):
     action = config["target_action"]
     control = common["technical_control_id"]
     technical_effect = case["technical_effect"]
-    measures = {key: {"cost": float(record["planned_cost"])} for key, record in eligible.items()}
+    measures = {key: {"cost": float(record["assignment_cost"])} for key, record in eligible.items()}
     if technical_effect is not None:
         measures[control] = {"cost": common["technical_control_cost"]}
     property_id = common["security_property"]
@@ -134,7 +144,7 @@ def reference_plans(case, config, vulnerability, eligible):
         cost = Decimal(common["technical_control_cost"]) if use_control else Decimal(0)
         risk = vulnerability * common["technical_step_success_if_enabled"] * common["asset_impact"]
         if option:
-            cost += eligible[option]["planned_cost"]
+            cost += eligible[option]["assignment_cost"]
             risk *= 1 - eligible[option]["expected_relative_V_reduction"]
         if use_control:
             risk *= 1 - case["technical_effect"]
@@ -205,6 +215,11 @@ def main():
     with (ROOT / "scenario_inputs.json").open(encoding="utf-8") as stream:
         config = json.load(stream, parse_float=Decimal)
     bands = config["safe_score_upper_bounds"]
+    definitions = config["level_definitions"]
+    if [record["level"] for record in definitions] != list(range(1, len(bands) + 1)):
+        raise AssertionError("Level definitions must match the declared performance bands.")
+    if config["sensitivity_analysis"]["baseline_parameter_set"] != config["common"]["parameter_set_id"]:
+        raise AssertionError("Sensitivity metadata must identify the published baseline parameter set.")
     for level, upper in enumerate(bands, 1):
         if level_for_safe_fraction(upper, bands) != level:
             raise AssertionError("Wrong closed upper cutoff.")

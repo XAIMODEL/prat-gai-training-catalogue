@@ -1,37 +1,35 @@
-# PRAT-GAI Training Package Catalogue — Scenario Release 1.3
+# PRAT-GAI Training Package Catalogue
 
-Release 1.3 shows the four adjacent-level packages first, followed by the staged Level 1 to Level 3 option and the simulated Level 1 to Level 5 comparator. Mitigation Selection gets one planned cost and one modeled effect per package. The cost covers training and required assessments. The scenario record documents assessment timing and staged delivery. This release carries forward parameter set P02 from Release 1.2.
+This catalogue supplies action- and level-specific User Training options to PRAT-GAI Mitigation Selection. Each option has one eligible starting level, one target level, one assignment cost, and one expected relative reduction in User vulnerability.
 
-## Read the catalogue
+## Catalogue files
 
-- [Training Package Catalogue (PDF)](PRAT-GAI_Training_Package_Catalogue_v1.3.pdf) gives a one-page view for the thesis supervisor or examiner.
-- [training_packages.csv](training_packages.csv) is the six-row catalogue passed to the replay adapter. The records use parameter set `P02`.
-- [scenario_inputs.json](scenario_inputs.json) gives the cost benchmark, assumed times and effects, level definitions, and technical and risk inputs.
-- [selection_results.csv](selection_results.csv) gives the selected options, levels, costs, and risks. [plan_comparison.csv](plan_comparison.csv) gives each admissible plan and its feasibility checks.
+- [PRAT-GAI Training Package Catalogue (PDF)](PRAT-GAI-Training-Package-Catalogue.pdf) is the concise reader view.
+- [PRAT-GAI Training Package Catalogue (XLSX)](PRAT-GAI-Training-Package-Catalogue.xlsx) contains the reader view, package data, level definitions, and sources.
+- [training_packages.csv](training_packages.csv) is the machine-readable package catalogue used by the replay adapter.
+- [scenario_inputs.json](scenario_inputs.json) records the level bands, package timings, cost basis, effects, and scenario inputs.
 
-## Cost basis
+## Package model
 
-All package amounts are USD per assigned fictional employee. Multiply total planned minutes by USD 46.89 per hour and divide by 60. Round the package total once to cents. The [U.S. Bureau of Labor Statistics, June 2026 release](https://www.bls.gov/news.release/archives/ecec_09092026.htm) supplies the private-industry employer-compensation benchmark, which includes wages and benefits.
+Every package has a unique PRAT-GAI option ID and uses [MITRE ATT&CK User Training (M1017)](https://attack.mitre.org/mitigations/M1017/) as its parent mitigation. The target action is opening a suspicious attachment before verification at graph node `n07` (`T1204.002`). Starting and target levels follow the five performance bands defined in the thesis.
 
-Training uses a self-paced online format with interactive practice. [Schöni et al., Study 2](https://doi.org/10.1108/ICS-02-2025-0059) supports the time scale of short online modules. The exact package, Test and checkpoint durations are assumptions. The model uses an existing platform and reusable reviewed materials with zero incremental platform and reviewer cost for this scenario. The full training route cost covers both stages, the checkpoint, and the final Test. For `TR-12+TR-23`, that is 25 + 10 + 10 minutes, yielding USD 35.17.
+Adjacent-level packages cover one transition. `TR-12+TR-23` is a staged route whose total cost and net expected effect are recorded once. `SIM-15` is the published scenario comparator.
 
-In the staged package, the TR-12 Test establishes whether the employee can start TR-23. Its time appears once within the route cost. The selector reserves the full route cost and uses one assumed net effect per assigned employee. The delivery rule allows early reassessment if the TR-12 Test already demonstrates Level 3 or above. Below Level 2, the case returns for review. `SIM-15` is a synthetic comparator with its own assumed effect and bundled cost.
+## Cost and effect basis
 
-## Source mapping and results
+P02 is the baseline parameter set. Assignment cost equals total planned employee minutes multiplied by USD 46.89 per hour, then rounded once to cents. The rate is the U.S. private-industry employer-compensation benchmark published by the [U.S. Bureau of Labor Statistics](https://www.bls.gov/news.release/archives/ecec_09092026.htm). The scenario assumes an existing platform and reusable reviewed materials.
 
-The [pinned FPS2025 workbook](https://github.com/gitprojectshare2025/FPS2025/blob/4ce9d72e2048c20fb374828f90c35c74d8b259db/ThreatMeasuresCatalogue/Attack_Measures_catalogue.xlsx) supplies the M1017 training reference and T1204 parent technique. All options target `open` at Chapter 5 graph node `n07` (`T1204.002`). Starting and target levels use Table 5.2.
+Expected effects are PRAT-GAI scenario parameters expressed as relative reductions in \(V_g(u)\). Alternative cost and effect values are evaluated through separate sensitivity parameter sets; P02 remains unchanged.
 
-The declared before and after safe fractions in `package_metadata` give the relative training effect using `V = 1 - safe fraction` for the same binary-scored action. These training effects remain scenario assumptions. The release uses the same risk graph and effect assumptions as Release 1.0. S10 is the exact-budget boundary test. Its budget in P02 is USD 60.17, equal to the updated mixed-plan cost. S04 retains the USD 59 budget that fails the feasibility check.
+The pinned [FPS2025 catalogue](https://github.com/gitprojectshare2025/FPS2025/blob/4ce9d72e2048c20fb374828f90c35c74d8b259db/ThreatMeasuresCatalogue/Attack_Measures_catalogue.xlsx) supplies the M1017 training reference and the T1204 parent mapping. PRAT-GAI supplies the package IDs, level transitions, costs, and expected effects.
 
-## Replay
+## Reproduce the selection results
 
-Use Python 3.10 or newer. The included selector and adapter use only the standard library.
+Use Python 3.10 or newer:
 
 ```text
 python3 -B replay.py
 python3 -B replay.py --output-dir replayed
 ```
 
-The script validates each package's total from the published rate and declared minutes. It checks eligibility and rules out stacking mutually exclusive level options for the same action. It independently calculates residual risk and cost for every admissible plan in the serial-path scenario. The replay output is comparable against the two CSV result files above.
-
-Use Release 1.3 and parameter set P02 together when citing this benchmark-informed catalogue in the thesis. This bundle is a local review copy; an archival citation should identify the exact version ultimately shared with readers.
+The replay validates package identifiers, M1017 linkage, levels, durations, costs, effects, staged-route treatment, and all published scenario selections.

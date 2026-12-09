@@ -1,15 +1,15 @@
 {
-  "version": "1.3",
   "data_status": "Benchmark-informed costs and hypothetical training effects for computational verification",
   "fps2025_commit": "4ce9d72e2048c20fb374828f90c35c74d8b259db",
   "fps2025_catalogue_url": "https://github.com/gitprojectshare2025/FPS2025/blob/4ce9d72e2048c20fb374828f90c35c74d8b259db/ThreatMeasuresCatalogue/Attack_Measures_catalogue.xlsx",
+  "mitre_attack_mitigation_url": "https://attack.mitre.org/mitigations/M1017/",
   "target_action": {
     "id": "open",
     "description": "Open a suspicious attachment before verification",
     "chapter_5_graph_node": "n07",
     "chapter_5_graph_technique": "T1204.002",
     "fps2025_catalogue_technique": "T1204",
-    "base_measure_id": "M1017"
+    "parent_mitigation_id": "M1017"
   },
   "safe_score_upper_bounds": [
     0.5,
@@ -17,6 +17,13 @@
     0.9,
     0.95,
     1.0
+  ],
+  "level_definitions": [
+    {"level": 1, "safe_score_band": "[0%, 50%]", "meaning": "Up to 50% safe responses"},
+    {"level": 2, "safe_score_band": "(50%, 70%]", "meaning": "More than 50% and up to 70% safe responses"},
+    {"level": 3, "safe_score_band": "(70%, 90%]", "meaning": "More than 70% and up to 90% safe responses"},
+    {"level": 4, "safe_score_band": "(90%, 95%]", "meaning": "More than 90% and up to 95% safe responses"},
+    {"level": 5, "safe_score_band": "(95%, 100%]", "meaning": "More than 95% and up to 100% safe responses"}
   ],
   "common": {
     "parameter_set_id": "P02",
@@ -31,6 +38,9 @@
   },
   "package_metadata": {
     "TR-12": {
+      "delivery_type": "adjacent_transition",
+      "route_id": "TR-12",
+      "route_components": ["TR-12"],
       "design": "Demonstration and guided practice with feedback.",
       "reference_safe_fraction_before": 0.4,
       "assumed_safe_fraction_after": 0.61,
@@ -39,6 +49,9 @@
       "final_test_minutes": 10
     },
     "TR-23": {
+      "delivery_type": "adjacent_transition",
+      "route_id": "TR-23",
+      "route_components": ["TR-23"],
       "design": "Practice across varied work situations with feedback.",
       "reference_safe_fraction_before": 0.6,
       "assumed_safe_fraction_after": 0.76,
@@ -47,6 +60,9 @@
       "final_test_minutes": 10
     },
     "TR-34": {
+      "delivery_type": "adjacent_transition",
+      "route_id": "TR-34",
+      "route_components": ["TR-34"],
       "design": "Independent practice on ambiguous cases and error review.",
       "reference_safe_fraction_before": 0.8,
       "assumed_safe_fraction_after": 0.92,
@@ -55,6 +71,9 @@
       "final_test_minutes": 10
     },
     "TR-45": {
+      "delivery_type": "adjacent_transition",
+      "route_id": "TR-45",
+      "route_components": ["TR-45"],
       "design": "Repeated independent practice across work contexts.",
       "reference_safe_fraction_before": 0.94,
       "assumed_safe_fraction_after": 0.97,
@@ -63,6 +82,9 @@
       "final_test_minutes": 10
     },
     "TR-12+TR-23": {
+      "delivery_type": "staged_route",
+      "route_id": "TR-12+TR-23",
+      "route_components": ["TR-12", "TR-23"],
       "design": "Deliver TR-12 and use its Test as the intermediate assessment. Deliver TR-23 if the accepted assessment establishes Level 2. If it establishes Level 3 or above, reassess from that record. If it falls below Level 2, return for review. Reserve the full route cost at selection, including the final Test after TR-23.",
       "reference_safe_fraction_before": 0.4,
       "assumed_safe_fraction_after": 0.76,
@@ -71,6 +93,9 @@
       "final_test_minutes": 10
     },
     "SIM-15": {
+      "delivery_type": "scenario_comparator",
+      "route_id": "SIM-15",
+      "route_components": ["SIM-15"],
       "design": "Scenario-only higher-cost comparator for a complete Level 1 to Level 5 package with a final Test.",
       "reference_safe_fraction_before": 0.4,
       "assumed_safe_fraction_after": 0.97,
@@ -214,5 +239,10 @@
     "incremental_human_review_cost_USD": 0,
     "scope_assumption": "Existing platform and reusable reviewed materials. Only the assigned employee time is incremental in this cost scenario. Any additional platform, setup or reviewer costs require a different parameter set.",
     "rounding": "Round the cost of the complete package once to cents, half up."
+  },
+  "sensitivity_analysis": {
+    "baseline_parameter_set": "P02",
+    "varied_parameters": ["assignment_cost", "expected_relative_V_reduction"],
+    "method": "Evaluate alternative cost and effect values through separate parameter sets while preserving P02 as the published baseline."
   }
 }
